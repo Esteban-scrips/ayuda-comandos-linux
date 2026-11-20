@@ -1,0 +1,134 @@
+ffmpeg -i 'video.entrada' 'video.salida'
+
+#comprobar caracteristicas de video
+ffprobe -i video.mp4
+
+#secuencia de imagen a video
+ffmpeg -framerate 30  -i %04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 video.webm
+
+#especificando el numero de inicio
+ffmpeg -framerate 30 -start_number 210 -i %04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 video.webm
+
+#convertir video en gif
+ffmpeg -i fin.mp4 -t 10 -vf "fps=10,scale=480:-1:flags=lanczos" prueba.gif
+
+#Parámetros:
+- fps=15: 15 cuadros por segundo.
+- scale=640:-1: ancho de 640 píxeles y altura proporcional.
+- lanczos: método de escalado de calidad.
+#convertir carteta entera
+i=1
+for f in *.mp4; do
+    ffmpeg -i "$f" \
+    -vf "fps=10,scale=480:-1:flags=lanczos" \
+    -c:v mpeg4 -q:v 5 \
+    -c:a libmp3lame -b:a 128k \
+    "convertidos/$i.mp4"
+ ((i++))
+done
+
+#flags:
+-fast_bilinear	Muy rápido, menor calidad
+-bilinear	Suave, calidad básica
+-bicubic	Buen equilibrio
+-lanczos	Mayor nitidez y detalle
+-spline	Buena calidad, suavizado
+
+-i "$f"
+Archivo de entrada.
+- -i: indica el archivo que FFmpeg debe procesar.
+- $f: variable que contiene el nombre del archivo.
+-vf "fps=10,scale=480:-1:flags=lanczos"
+Aplica filtros al video.
+
+-vf	Activa filtros de video.
+fps=10	Establece 10 fotogramas por segundo.
+scale=480:-1	Ancho de 480 píxeles y altura proporcional.
+flags=lanczos	Algoritmo de redimensionamiento de alta calidad.
+
+Otros algoritmos disponibles:
+- fast_bilinear: rápido y de menor calidad.
+- bilinear: calidad intermedia.
+- bicubic: buena calidad.
+- lanczos: alta calidad, pero consume más CPU.
+
+Selecciona el códec de video.
+- -c: selecciona el códec.
+- v: indica video.
+- mpeg4: utiliza MPEG-4
+
+Controla la calidad del video mediante cuantización
+-q:v 5
+Valor	Calidad aproximada
+2	Muy alta
+3	Alta
+5	Buena
+8	Media
+10	Baja
+15	Muy baja
+
+-c:a libmp3lame
+Selecciona el codificador de audio MP3.
+- c: códec.
+- a: audio.
+- libmp3lame: codificador LAME MP3.
+
+Establece el bitrate del audio.
+-b:a 128k
+Bitrate	Calidad / tamaño
+32 kbps	Muy reducido
+64 kbps	Reducido
+96 kbps	Intermedio
+128 kbps	Buena calidad
+192 kbps	Alta calidad
+
+-ac 1: audio mono.
+-ar 11025: frecuencia de muestreo de 11025 Hz.
+
+#para mp3 
+for f in *.mp4; do
+    ffmpeg -i "$f" \
+    -vn \
+    -ac 1 \
+    -ar 11025 \
+    -b:a 32k \
+    -c:a libmp3lame \
+    "convertidos/$i.mp3"
+ ((i++))
+done
+
+#parametros
+-i "$f"	Archivo de entrada.
+-vn	Desactiva el video y conserva solamente el audio.
+-ac 1	Convierte el audio a mono (un canal).
+-ar 11025	Establece la frecuencia en 11025 Hz.
+-b:a 32k	Establece el bitrate en 32 kbps.
+-c:a libmp3lame	Utiliza el codificador MP3 LAME.
+"convertidos/$i.mp3"	Define el nombre y la ubicación del archivo resultante.
+
+#video para freedos
+for f in *.mp4; do     ffmpeg -i "$f"     -vf "fps=24,scale=360:-1:flags=lanczos"     -c:v mpeg1video -q:v 5     -c:a mp2     "convertidos/$f.mpg";  ((i++)); done
+
+#fundir subtitulos a la imagen
+ffmpeg -i video.mp4 -vf "subtitles=subtitulos.srt" -c:v libx264 -crf 20 -c:a aac salida.mp4
+
+#variando tamaño fuente
+ffmpeg -i video.mp4 \
+-vf "subtitles=subtitulos.srt:force_style='FontSize=30'" \
+-c:v libx264 -crf 20 -c:a aac salida.mp4
+
+#variando color de fuente
+ffmpeg -i video.mp4 \
+-vf "subtitles=subtitulos.srt:force_style='FontSize=32,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1'" \
+-c:v libx264 -crf 20 -c:a aac salida.mp4
+
+#Parámetro	Función
+FontSize=32	Tamaño de fuente.
+PrimaryColour=&H00FFFFFF	Texto blanco.
+OutlineColour=&H00000000	Contorno negro.
+BorderStyle=1	Contorno normal.
+Outline=2	Grosor del contorno.
+Shadow=1	Sombra del texto.
+
+subtitulos desactivables
+ffmpeg -i video.mp4 -i subtitulado.srt -c copy -c:s mov_text salida.mkv

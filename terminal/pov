@@ -3,6 +3,26 @@ renderizar povrai desde archivo
 povray +Iprueba.pov +Oprueba.png +W800 +H600
 				 |tamaño
 ################################################
+ejemplo:
+
+camera {
+    location <0, 0, 5>
+    direction <0, 0, -1>
+    up <0, 1, 0>
+}
+
+light_source {
+    <0, 10, 0>
+    color rgb <1, 1, 1>
+}
+
+sphere {
+    <0, 0, 0>
+    1
+    pigment { color rgb <1, 0, 0> }
+}
+
+################################################
 povray prueba.ini
 		|archivo con los parametros para animacion
 

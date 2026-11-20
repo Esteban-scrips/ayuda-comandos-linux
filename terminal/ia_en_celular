@@ -1,0 +1,15 @@
+~/llama.cpp/build/bin/llama-cli \
+  -m "/storage/875E-1704/modelos/qwen-coder.gguf" \
+  -c 3000 \
+  -t 2 \
+  -b 32 \
+  -ub 16 \
+  -n -1
+_________________________________________________________
+~/llama.cpp/build/bin/llama-cli \
+  -m "/storage/875E-1704/modelos/qwen2.5-coder.gguf" \
+  -c 3000 \
+  -t 2 \
+  -b 32 \
+  -ub 16 \
+  -n -1

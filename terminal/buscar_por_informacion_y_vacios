@@ -1,0 +1,40 @@
+BUSCAR ARCHIVOS VACIOS
+
+find . -type f -empty
+# -type f: busca archivos normales.
+# -empty: selecciona archivos que no contienen datos.
+# Su tamano es de cero bytes.
+
+find . -type d -empty
+# -type d: busca directorios.
+# -empty: selecciona directorios que no contienen archivos ni subdirectorios.
+
+BUSCAR Y MOSTRAR INFORMACION
+
+find . -type f -name "*.mp4" -exec ls -lh {} \;
+# -exec: ejecuta otro comando sobre cada resultado encontrado.
+# ls: muestra informacion de los archivos.
+# -l: muestra informacion detallada.
+# -h: muestra los tamanos en KB, MB o GB.
+# {}: representa el archivo encontrado.
+# \;: indica el final del comando ejecutado.
+
+find . -type f -name "*.txt" -exec file {} \;
+# file: identifica el tipo de contenido de cada archivo.
+# {} representa cada resultado encontrado.
+# \; finaliza la instruccion -exec.
+
+
+-A	Incluye ocultos, excepto . y ...
+-i	Muestra el número de inode.
+-s	Muestra bloques de almacenamiento utilizados.
+-S	Ordena por tamaño, de mayor a menor.
+-t	Ordena por fecha de modificación.
+-r	Invierte el orden.
+-R	Lista subdirectorios recursivamente.
+-d	Muestra el directorio en lugar de su contenido.
+-n	Muestra UID y GID numéricos.
+-u	Utiliza fecha de último acceso para ordenar o mostrar.
+-c	Utiliza fecha de cambio de metadatos.
+--full-time	Muestra fecha y hora completas.
+-Z	Muestra el contexto de seguridad SELinux, si está disponible.

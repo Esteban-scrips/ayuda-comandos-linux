@@ -1,0 +1,11 @@
+actualizar:
+apt update
+
+Instalar algo:
+apt install nombre-paquete
+
+Reconfigurar paquetes:
+dpkg --configure -a
+
+Reparar dependencias:
+apt --fix-broken install

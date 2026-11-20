@@ -133,8 +133,9 @@ adb devices "mostrar dispositivo"
 
 adb -s ZY2234ABC shell "selecionar dispositivo para comandos"
 
-scrcpy --turn-screen-off --stay-awakee
- scrcpy -m 800 --max-fps 30 --turn-screen-off --stay-awake
+scrcpy --turn-screen-off --stay-awake
+
+scrcpy --max-fps 30 --turn-screen-off --stay-awake
 
 seleccionar un dispositivo especifico
 scrcpy -s ZY2234ABC

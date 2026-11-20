@@ -1,4 +1,5 @@
 Permitir que un usuario apague y reinicie Debian sin contraseña
+forzar apagado sudo shutdown -h now
 
 1. Editar sudoers
 

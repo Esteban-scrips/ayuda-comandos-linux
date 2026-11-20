@@ -1,0 +1,28 @@
+BUSCAR DIRECTORIOS
+
+find . -type d -name "Documentos"
+# -type d: limita la busqueda exclusivamente a directorios.
+# -name: busca por nombre exacto.
+# "Documentos": nombre del directorio buscado.
+
+find /home -type d -name "Descargas"
+# Busca directorios llamados Descargas dentro de /home.
+# No muestra archivos normales.
+
+BUSCAR POR FECHA
+
+find . -mtime -1
+# -mtime: busca segun la fecha de ultima modificacion.
+# -1: indica menos de 1 periodo de 24 horas.
+# Busca elementos modificados durante las ultimas 24 horas.
+
+find . -mtime -7
+# Busca elementos modificados en los ultimos 7 periodos de 24 horas.
+
+find . -mtime +30
+# Busca elementos cuya ultima modificacion fue hace mas de 30 periodos de 24 horas.
+
+find . -type f -mmin -60
+# -type f: busca solamente archivos.
+# -mmin: utiliza minutos en lugar de dias.
+# -60: busca archivos modificados durante los ultimos 60 minutos.

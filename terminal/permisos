@@ -1,12 +1,147 @@
-Permisos
-Linux controla el acceso mediante permisos para el propietario,
-el grupo y otros usuarios.
-Los permisos son lectura (r), escritura (w) y ejecución (x).
+RESUMEN: PERMISOS DE ARCHIVOS Y DIRECTORIOS EN DEBIAN LINUX
+===========================================================
 
-ls -l muestra los permisos.
-chmod modifica permisos.
-chown cambia el propietario.
+1. TIPOS DE PERMISOS
+--------------------
+r = lectura (valor 4)
+    En archivos: permite leer el contenido.
+    En directorios: permite listar los nombres de sus elementos.
 
+w = escritura (valor 2)
+    En archivos: permite modificar el contenido.
+    En directorios: permite crear, borrar o renombrar entradas,
+	normalmente junto con x.
+
+x = ejecución (valor 1)
+    En archivos: permite ejecutar el archivo si es ejecutable.
+    En directorios: permite acceder y recorrer el directorio.
+
+- = sin permiso (valor 0)
+
+
+2. CATEGORÍAS DE USUARIOS
+-------------------------
+u = propietario (user)
+g = grupo (group)
+o = otros usuarios (others)
+a = todos (all)
+
+
+3. INTERPRETAR LOS PERMISOS
+---------------------------
 Ejemplo:
-chmod 755 script.sh
-chown usuario:grupo archivo
+-rwxr-xr--
+
+- El primer carácter indica el tipo: "-" archivo normal, "d" directorio.
+- rwx: el propietario puede leer, escribir y ejecutar.
+- r-x: el grupo puede leer y ejecutar.
+- r--: los demás solo pueden leer.
+
+
+4. CONSULTAR PERMISOS
+---------------------
+ls -l archivo.txt          Ver permisos de un archivo.
+ls -ld directorio/         Ver permisos del directorio en sí.
+stat archivo.txt           Ver información detallada.
+whoami                     Mostrar el usuario actual.
+id                         Mostrar usuario, UID, grupos y GID.
+
+
+5. CAMBIAR PERMISOS CON chmod
+-----------------------------
+Modo numérico:
+Los valores se suman: r=4, w=2, x=1.
+
+chmod 644 archivo.txt
+    Propietario: lectura y escritura.
+    Grupo y otros: solo lectura.
+
+chmod 755 programa.sh
+    Propietario: lectura, escritura y ejecución.
+    Grupo y otros: lectura y ejecución.
+
+chmod 700 archivo
+    Solo el propietario tiene permisos (lectura, escritura y ejecución).
+
+chmod 600 archivo.txt
+    Solo el propietario puede leer y escribir.
+
+chmod 777 archivo
+    Todos pueden leer, escribir y ejecutar. Evitar normalmente por inseguro.
+
+Modo simbólico:
+chmod u+x programa.sh    Agregar ejecución al propietario.
+chmod g+w archivo.txt    Agregar escritura al grupo.
+chmod o-r archivo.txt    Quitar lectura a otros.
+chmod a+r archivo.txt    Dar lectura a todos.
+chmod u=rw archivo.txt   Establecer lectura y escritura para el propietario.
+
+Aplicación recursiva:
+chmod -R 755 directorio/
+Aplica los permisos recursivamente a los elementos del directorio.
+Precaución: no siempre conviene usar los mismos permisos para archivos y subdirectorios.
+
+
+6. CAMBIAR PROPIETARIO Y GRUPO
+------------------------------
+sudo chown usuario archivo.txt
+    Cambiar el propietario.
+
+sudo chown usuario:grupo archivo.txt
+    Cambiar propietario y grupo.
+
+sudo chown -R usuario:grupo directorio/
+    Cambiar propietario y grupo recursivamente.
+
+sudo chgrp grupo archivo.txt
+    Cambiar solamente el grupo.
+
+Usar estos comandos solo cuando corresponda y después de comprobar la propiedad actual.
+
+
+7. PERMISOS PREDETERMINADOS: umask
+----------------------------------
+umask
+    Consultar la máscara actual.
+
+umask 022
+    Configurar una máscara habitual que produce, normalmente, archivos 644
+    y directorios 755.
+
+Los archivos suelen partir de permisos 666 y los directorios de 777; la
+máscara umask quita permisos al crear cada elemento.
+
+
+8. DIFERENCIA ENTRE ARCHIVOS Y DIRECTORIOS
+------------------------------------------
+ARCHIVOS:
+- r: leer el contenido.
+- w: modificar el contenido.
+- x: ejecutar el archivo.
+
+DIRECTORIOS:
+- r: listar nombres de elementos.
+- w: crear, borrar o renombrar entradas, normalmente junto con x.
+- x: acceder al directorio y recorrerlo.
+
+Para borrar o renombrar un archivo, normalmente importan los permisos del
+directorio que lo contiene, no los permisos de escritura del propio archivo.
+
+
+9. SOLUCIONAR «PERMISO DENEGADO»
+--------------------------------
+Primero, revisar permisos y propietarios:
+
+ls -ld /ruta/al/directorio
+ls -l /ruta/al/archivo
+whoami
+id
+
+Si un directorio de tu carpeta personal pertenece incorrectamente a root,
+y confirmaste que debe pertenecer a tu usuario, puedes corregirlo así:
+
+sudo chown -R "$USER":"$(id -gn)" "$HOME/directorio"
+
+Reemplaza "$HOME/directorio" por la ruta correcta. No ejecutes el comando
+sobre directorios del sistema sin verificar antes su propietario.
+

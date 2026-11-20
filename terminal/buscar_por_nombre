@@ -1,0 +1,37 @@
+BUSCAR ARCHIVOS POR NOMBRE
+
+find . -name "archivo.txt"
+# find: ejecuta el comando de busqueda.
+# .: indica que la busqueda comienza en el directorio actual.
+# -name: busca elementos por su nombre exacto.
+# "archivo.txt": nombre del archivo que queremos encontrar.
+# Busca en el directorio actual y todos sus subdirectorios.
+# Distingue entre mayusculas y minusculas.
+
+find /home -name "archivo.txt"
+# /home: indica que la busqueda comienza en el directorio /home.
+# Busca en las carpetas de los usuarios y sus subdirectorios.
+# No busca en otras partes del sistema.
+
+sudo find / -name "archivo.txt"
+# sudo: ejecuta el comando con privilegios de administrador.
+# /: representa el directorio raiz del sistema Linux.
+# Busca en todo el sistema de archivos al que se pueda acceder.
+# Puede tardar dependiendo de la cantidad de archivos.
+
+find . -iname "ARCHIVO.TXT"
+# -iname: busca por nombre ignorando mayusculas y minusculas.
+# Puede encontrar archivo.txt, ARCHIVO.TXT o Archivo.txt.
+# El punto indica que comienza desde el directorio actual.
+
+BUSCAR SIN DISTINGUIR MAYUSCULAS
+
+find . -iname "*.jpg"
+# Busca archivos JPG sin distinguir mayusculas.
+# Encuentra .jpg, .JPG, .Jpg y otras combinaciones.
+
+find . -iname "*.mp3"
+# Busca archivos MP3 ignorando mayusculas y minusculas.
+
+find . -iname "*.pdf"
+# Busca documentos PDF sin distinguir mayusculas.
