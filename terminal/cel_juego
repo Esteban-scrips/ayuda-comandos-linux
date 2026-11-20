@@ -1,0 +1,3 @@
+scrcpy --turn-screen-off --stay-awake
+gnirehtet run
+python3 tecla.py

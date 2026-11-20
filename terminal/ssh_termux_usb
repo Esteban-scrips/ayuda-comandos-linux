@@ -1,0 +1,62 @@
+RESUMEN: CONECTAR DEBIAN A TERMUX POR SSH MEDIANTE USB
+
+1. EN ANDROID (TERMUX)
+
+Instalar SSH y configurar la contraseña (solo la primera vez):
+
+    pkg update
+    pkg install openssh
+    passwd
+
+Iniciar el servidor SSH:
+
+    sshd
+
+Obtener el nombre de usuario de Termux:
+
+    whoami  u0_a110
+
+El puerto SSH de Termux es 8022.
+
+2. EN LA PC DEBIAN
+
+Instalar ADB y el cliente SSH:
+
+    sudo apt install adb openssh-client
+
+Conectar el teléfono por USB, habilitar la depuración USB y autorizar la PC.
+Comprobar que ADB reconoce el dispositivo:
+
+    adb devices
+
+El teléfono debe aparecer con el estado "device".
+
+3. CREAR EL TÚNEL USB Y CONECTAR
+
+En Debian, crear el reenvío de puertos:
+
+    adb forward tcp:8023 tcp:8022
+
+Conectarse a Termux, reemplazando USUARIO por el resultado de "whoami"
+obtenido en Android:
+
+    ssh -p 8023 USUARIO@127.0.0.1
+
+	    ssh -p 8023 u0_a110@127.0.0.1
+
+
+Ingresar la contraseña configurada en Termux.
+
+4. DESCONECTAR
+
+Para cerrar la sesión SSH:
+
+    exit
+
+Para eliminar el túnel USB:
+
+    adb forward --remove tcp:8023
+
+NOTA:
+Gnirehtet puede seguir funcionando en paralelo. Para esta conexión SSH no
+se necesita la IP de Android ni Wi-Fi; ADB transporta la conexión por USB.

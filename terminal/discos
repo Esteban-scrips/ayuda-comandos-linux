@@ -1,0 +1,50 @@
+lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,FSTYPE,MOUNTPOINTS
+#ejemplo
+NAME     SIZE MODEL          TRAN TYPE
+sda    500G   SSD Samsung    sata disk
+├─sda1   512M                 part
+└─sda2 499.5G                 part
+sdb      1T   HDD USB         usb  disk
+
+#verificar espacio disponible
+df -h /
+#ejemplo
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2        106G    70G   31G  70% /
+
+#desmontar ejemplo
+sudo umount /dev/sdb1
+sudo umount /dev/sdb2
+
+#clonacion fisico
+sudo ddrescue -f -n /dev/sda /dev/sdb /ruta/rescate.map
+#clonado virtual
+sudo dd if=/dev/sdb of=/ruta/donde/guardar/disco_copia.raw bs=64K conv=noerror,sync status=progress
+#en maquina virtual
+sudo qemu-img convert -p -O raw /ruta/del/archivo.qcow2 /dev/sdX
+#convertir disco virtual
+qemu-img convert -p -f qcow2 -O raw debian8.qcow2 debian8.raw
+
+-f: permite escribir directamente en el dispositivo de destino.
+-n: realiza la primera pasada sin insistir en sectores defectuosos.
+- /dev/sda: SSD original.
+- /dev/sdb: HDD externo.
+- rescate.map: archivo de seguimiento de la clonación.
+#El archivo MAP debe guardarse en un tercer dispositivo o en una ubicación que no sea el HDD de destino.
+
+#verificar disco en el que corre el sistema
+findmnt /
+
+# si no arranca 
+#En la consola (initramfs)
+fsck -f /dev/sdd2
+
+#El sistema de archivos raíz no está montado normalmente en este punto, por lo que puedes realizar la reparación.
+
+#Cuando aparezcan preguntas como:
+#Fix? yes/no
+
+#Responde "y" y pulsa Enter.
+#Cuando termine reinicia
+
+

@@ -1,0 +1,59 @@
+#cambiar los UUID de las particiones del HDD clonado
+#según el esquema
+- SSD original: /dev/sda.
+- HDD clonado: /dev/sdd.
+- Raíz del clon: /dev/sdd2.
+- Swap del clon: /dev/sdd1.
+#Identificar las particiones
+
+lsblk -o NAME,SIZE,MODEL,FSTYPE,UUID,MOUNTPOINTS
+
+#Desmontar las particiones del clon
+sudo umount /dev/sdd2
+sudo swapoff /dev/sdd1
+
+#Cambiar los UUID del clon
+sudo tune2fs -U random /dev/sdd2
+#/dev/sdd2 utiliza ext4.
+
+#Después genera un UUID nuevo para swap:
+sudo mkswap -U random /dev/sdd1
+
+#Comprueba los nuevos identificadores:
+sudo blkid /dev/sdd1 /dev/sdd2
+
+#Montar el sistema clonado
+sudo mkdir -p /mnt/debian
+sudo mount /dev/sdd2 /mnt/debian
+
+#Actualizar fstab del clon
+#Abre exclusivamente el archivo del sistema clonado:
+sudo nano /mnt/debian/etc/fstab
+#Busca las entradas correspondientes a / y swap.
+#Actualiza sus UUID con los valores obtenidos en el paso anterior.
+
+Ejemplo:
+UUID="UUID_NUEVO_RAIZ"  /      ext4  errors=remount-ro  0  1
+UUID="UUID_NUEVO_SWAP"  none   swap  sw                 0  0
+#Guarda con Ctrl+O, Enter y sal con Ctrl+X.
+
+#Preparar el chroot
+#Monta los sistemas necesarios:
+sudo mount --bind /dev /mnt/debian/dev
+sudo mount --bind /dev/pts /mnt/debian/dev/pts
+sudo mount -t proc proc /mnt/debian/proc
+sudo mount -t sysfs sysfs /mnt/debian/sys
+sudo mount --bind /run /mnt/debian/run
+#Entra en el sistema clonado:
+sudo chroot /mnt/clon /bin/bash
+
+#Actualizar GRUB del clon
+Dentro del chroot ejecuta:
+update-initramfs -u -k all
+update-grub
+
+#Salir y desmontar
+exit
+sudo umount -R /mnt/clon
+#Después apaga el equipo y prueba arrancar desde el HDD clonado.
+
