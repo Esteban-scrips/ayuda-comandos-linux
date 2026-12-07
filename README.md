@@ -1,4 +1,6 @@
-"listadecomandos" programa ya copilado
-"listadecomandos.c" codigo fuente
+"q" programa ya copilado
+"q.c" código fuente
 el programa buscara en "/mnt/raid0/terminal" los archivos con los comandos
-los cuales estan divididos por categorias
+los cuales están divididos por categorías
+esta versión cuenta con buscador de palabras para localizar el archivo de mejor manera
+
