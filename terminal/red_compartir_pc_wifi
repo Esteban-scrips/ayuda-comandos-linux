@@ -1,0 +1,54 @@
+#Identificar interfaces Desde la terminal:
+ip -br addr
+nmcli device status
+nmcli connection show
+
+ESQUEMA DE RED
+--------------
+Internet
+   |
+Wi-Fi USB de Debian
+   |
+Debian: bridge0
+   IP: 10.42.0.1/24
+   |
+Ethernet: enp2s0
+   |
+Puerto LAN del ZTE H108L
+   IP LAN: 10.42.0.2/24
+   |
+Dispositivos conectados por Wi-Fi o Ethernet
+
+#QUÉ HACE NETWORKMANAGER#
+#El modo "shared" comparte la conexión mediante una red privada.
+#NetworkManager configura el direccionamiento y el servicio DHCP.
+#También configura NAT para que los clientes salgan a Internet por Debian.
+#En esta instalación, el bridge utiliza:
+#10.42.0.1/24
+#Los clientes conectados reciben direcciones de la red:
+#10.42.0.0/24
+#El modo "shared" no crea un puente transparente entre el Wi-Fi y Ethernet.
+#Debian enruta el tráfico y realiza NAT.
+
+#CONFIGURACIÓN REALIZADA CON TERMINAL#
+#crear un bridge llamado "Conexión puente 1":
+sudo nmcli connection add type bridge ifname bridge0 con-name "Conexión puente 1"
+#configura IPv4 en modo compartido:
+sudo nmcli connection modify "Conexión puente 1" ipv4.method shared
+#crear el perfil Ethernet para enp2s0:
+sudo nmcli connection add type ethernet ifname enp2s0 con-name "bridge0 puerto 1" master bridge0
+#Se evitó que la conexión Ethernet independiente compitiera con el bridge:
+sudo nmcli connection modify "Cableada automática" connection.autoconnect no
+#Se activaron el bridge y su puerto:
+sudo nmcli connection up "Conexión puente 1"
+sudo nmcli connection up "bridge0 puerto 1"
+
+#COMPROBAR LA CONFIGURACIÓN#
+ip -br addr #Ver interfaces y direcciones:
+nmcli device status #Ver el estado de los dispositivos:
+nmcli connection show --active #Ver las conexiones activas:
+bridge link #Ver los puertos del bridge:
+ip route #Ver las rutas:
+ping -c 4 1.1.1.1 #Comprobar Internet desde Debian:
+#Resultado esperado del bridge:bridge0    UP    10.42.0.1/24 
+#Resultado esperado del puerto:enp2s0 ... master bridge0 state forwarding 

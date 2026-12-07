@@ -1,0 +1,36 @@
+ffmpeg -i 'video.entrada' 'video.salida'
+
+#comprobar caracteristicas de video
+ffprobe -i video.mp4
+
+#secuencia de imagen a video
+ffmpeg -framerate 30  -i %04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 video.webm
+
+#secuencia con imagen de fondo,secuencia y el fondo en una carpeta
+ffmpeg -framerate 30 \
+-i %04d.png \
+-loop 1 -i fondo.png \
+-filter_complex "[1:v][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1" \
+-c:v mpeg4 \
+-q:v 5 \
+-preset veryfast \
+-crf 20 \
+-pix_fmt yuv420p \
+-shortest \
+video_final.mp4
+
+#especificando el numero de inicio
+ffmpeg -framerate 30 -start_number 210 -i %04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 video.webm
+
+#convertir video en gif
+ffmpeg -i fin.mp4 -t 10 -vf "fps=10,scale=480:-1:flags=lanczos" prueba.gif
+
+#Parámetros:
+- fps=15: 15 cuadros por segundo.
+- scale=640:-1: ancho de 640 píxeles y altura proporcional.
+- lanczos: método de escalado de calidad.
+
+#video para freedos
+for f in *.mp4; do     ffmpeg -i "$f"     -vf "fps=24,scale=360:-1:flags=lanczos"     -c:v mpeg1video -q:v 5     -c:a mp2     "convertidos/$f.mpg";  ((i++)); done
+
+

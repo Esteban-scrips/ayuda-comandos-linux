@@ -1,0 +1,23 @@
+#fundir subtitulos a la imagen
+ffmpeg -i video.mp4 -vf "subtitles=subtitulos.srt" -c:v libx264 -crf 20 -c:a aac salida.mp4
+
+#variando tamaño fuente
+ffmpeg -i video.mp4 \
+-vf "subtitles=subtitulos.srt:force_style='FontSize=30'" \
+-c:v libx264 -crf 20 -c:a aac salida.mp4
+
+#variando color de fuente
+ffmpeg -i video.mp4 \
+-vf "subtitles=subtitulos.srt:force_style='FontSize=32,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1'" \
+-c:v mpeg4 -q:v 5 -c:a aac salida.mp4
+
+#Parámetro	Función
+FontSize=32	Tamaño de fuente.
+PrimaryColour=&H00FFFFFF	Texto blanco.
+OutlineColour=&H00000000	Contorno negro.
+BorderStyle=1	Contorno normal.
+Outline=2	Grosor del contorno.
+Shadow=1	Sombra del texto.
+
+subtitulos desactivables
+ffmpeg -i video.mp4 -i subtitulado.srt -c copy -c:s mov_text salida.mkv

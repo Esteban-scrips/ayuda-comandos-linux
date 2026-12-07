@@ -1,0 +1,30 @@
+#Cargar el módulo NBD
+sudo modprobe nbd max_part=8
+
+#Conectar la imagen
+sudo qemu-nbd --connect=/dev/nbd1 PC.qcow2
+
+#Comprobar que está conectada en escritura
+sudo blockdev --getro /dev/nbd1
+sudo blockdev --getsize64 /dev/nbd1
+lsblk /dev/nbd1
+
+#resultado=0
+
+#Identificar las particiones
+sudo fdisk -l /dev/nbd1
+
+#resultado = /dev/nbd1p1  FAT32
+
+#Reparar el sistema FAT32
+sudo fsck.vfat -v /dev/nbd1p1
+
+#crear punto montaje
+mkdir -p ~/mnt/PC
+
+#Montar con permisos de escritura
+sudo mount -t vfat -o rw,uid=$(id -u),gid=$(id -g),umask=022 /dev/nbd1p1 ~/mnt/PC
+
+#desmontar
+sudo umount ~/mnt/PC
+sudo qemu-nbd --disconnect /dev/nbd1

@@ -1,0 +1,18 @@
+sudo apt update
+sudo apt install util-linux ntfs-3g dosfstools
+#Detectar las particiones
+sudo losetup -Pf --show imagen.raw
+#Supongamos que devuelve /dev/loop0.
+lsblk -f /dev/loop0
+#Podrías encontrar algo como:
+loop0
+└─loop0p1  vfat
+#Montar
+sudo mkdir -p /mnt/win95
+sudo mount -o ro /dev/loop0p1 /mnt/win95
+#copiar contenido
+mkdir -p ~/Windows95-extraido
+sudo cp -a /mnt/win95/. ~/Windows95-extraido/
+#Desmontar
+sudo umount /mnt/win95
+sudo losetup -d /dev/loop0

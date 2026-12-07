@@ -1,0 +1,47 @@
+PhotoRec se distribuye dentro del paquete testdisk:
+#sudo apt update
+#sudo apt install testdisk
+
+#Si el disco afectado contiene los archivos que querés recuperar, evitá instalar paquetes en ese mismo disco.
+lsblk -f
+
+También podés consultar:
+sudo fdisk -l
+
+Ejecutá:
+sudo photorec
+
+Elegí el disco físico que contiene los archivos eliminados.
+Comprobá el modelo y la capacidad para evitar seleccionar otro disco.
+Confirmá con Proceed.
+Elegí la partición donde estaban los archivos.
+elegi el sistema de archivos a analizar
+
+PhotoRec puede ofrecer opciones como:
+
+-   Free: analiza el espacio marcado como libre. Es la opción habitual
+    para intentar recuperar archivos eliminados en una partición
+    compatible.
+-   Whole: analiza toda la partición. Puede ser útil si el sistema de
+    archivos está dañado o no se encuentran los archivos, pero puede
+    tardar más y recuperar muchos datos adicionales.
+
+En File Opt podés seleccionar qué formatos buscar.
+Por ejemplo, para archivos de texto: - txt - pdf, si también necesitás
+documentos PDF - doc o docx, si buscás documentos de Office
+
+Cuando PhotoRec solicite dónde guardar los archivos:
+
+1.  Navegá hasta un disco distinto del dispositivo origen.
+2.  Entrá en la carpeta de destino deseada.
+3.  Confirmá la selección con la tecla indicada en pantalla
+    (habitualmente C).
+
+PhotoRec comenzará a analizar el dispositivo y guardará los archivos en
+el destino seleccionado.
+
+Al terminar, mostrará un resumen de los archivos recuperados. Los
+resultados suelen quedar organizados en carpetas con nombres como:
+    recup_dir.1
+    recup_dir.2
+    recup_dir.3

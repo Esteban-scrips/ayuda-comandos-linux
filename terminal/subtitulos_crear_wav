@@ -1,0 +1,15 @@
+#Entrar en la carpeta de Whisper.cpp
+cd /mnt/raid0/programas/whisper/whisper.cpp
+
+#Descargar el modelo Small
+bash ./models/download-ggml-model.sh small
+
+#se guarda en
+models/ggml-small.bin
+
+#Comprobar que se descargó
+ls -lh models/ggml-small.bin
+
+#crear subtitulo desde cualquier carpeta
+/mnt/raid0/programas/whisper/whisper.cpp/build/bin/whisper-cli -m /mnt/raid0/programas/whisper/whisper.cpp/models/ggml-small.bin -f '/mnt/raid0/el_manantial/canciones_editadas/108 Vive Jehová_bass_mixed.wav'  -l es -t 2 -osrt -of '/mnt/raid0/el_manantial/canciones_editadas/audio'
+

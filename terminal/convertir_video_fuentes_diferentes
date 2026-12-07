@@ -1,0 +1,68 @@
+#unir fuentes para un solo video
+- video1.mp4: contiene la imagen en movimiento.
+- video2.mp4: contiene el audio que quieres utilizar.
+
+Puedes indicar explícitamente qué flujo tomar:
+ffmpeg -i video1.mp4 -i video2.mp4 \
+-map 0:v:0 \
+-map 1:a:0 \
+-c:v libx264 -c:a aac \
+salida.mp4
+
+Significado de -map:
+Parámetro	Selección
+-map 0:v:0	Primer video del primer archivo
+-map 0:a:0	Primer audio del primer archivo
+-map 1:v:0	Primer video del segundo archivo
+-map 1:a:0	Primer audio del segundo archivo
+
+#ejemplo imagen/audio/sub
+
+imagen.jpg
+subtitulos.srt
+audio.mp3
+
+ffmpeg -loop 1 -i imagen.jpg -i audio.mp3 \
+-vf "subtitles=subtitulos.srt:force_style='FontSize=36,Alignment=5,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=2'" \
+-c:v libx264 -tune stillimage -crf 20 \
+-c:a aac -b:a 128k \
+-shortest -pix_fmt yuv420p salida.mp4
+
+#parametros
+-loop 1	Repite la imagen indefinidamente.
+-i imagen.jpg	Imagen que se mostrará.
+
+-i audio.mp3	Archivo de audio de entrada.
+-c:a aac	Codifica el audio en AAC.
+-b:a 128k	Bitrate de audio de 128 kbit/s.
+
+subtitles=subtitulos.srt	Carga los subtítulos.
+FontSize=36	Tamaño de fuente.
+Alignment=5	Centra los subtítulos horizontal y verticalmente.
+
+1	Abajo a la izquierda
+2	Abajo al centro
+3	Abajo a la derecha
+4	Centro a la izquierda
+5	Centro de la imagen
+6	Centro a la derecha
+7	Arriba a la izquierda
+8	Arriba al centro
+9	Arriba a la derecha
+
+PrimaryColour	Color blanco.
+OutlineColour	Contorno negro.
+Outline=2	Grosor del contorno.
+
+-c:v libx264	Codificador de video H.264.
+-tune stillimage	Optimiza la codificación para imágenes fijas.
+-crf 20	Calidad de video.
+-pix_fmt yuv420p	Compatibilidad con reproductores MP4.
+-shortest	Finaliza cuando termina el audio o la entrada más corta.
+
+#generar un video de 640 × 480:
+-vf "scale=640:480,subtitles=subtitulos.srt:force_style='FontSize=36,Alignment=5,Outline=2'"
+Esto permite adaptar la imagen a una resolución determinada.
+
+#para mayor configuracion busque ayuda en
+subtitulos_ass_configuracion

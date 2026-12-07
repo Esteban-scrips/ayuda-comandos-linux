@@ -1,0 +1,62 @@
+#instalar
+sudo apt update
+sudo apt install testdisk
+
+identifica disco
+lsblk -f
+
+Para obtener más información sobre las particiones:
+sudo fdisk -l
+
+Ejecutá:
+sudo testdisk
+
+Al iniciar, TestDisk puede ofrecer crear, añadir o no crear un registro.
+
+Elegí Create para generar un registro de las operaciones. Esto ayuda a
+
+Elegí el disco físico que querés analizar.
+Comprobá que coincida el modelo y la capacidad.
+Seleccioná Proceed.
+
+TestDisk suele detectar automáticamente el tipo de tabla de particiones.
+Puede mostrar opciones como:
+
+-   Intel/PC: habitual en discos con MBR.
+-   EFI GPT: habitual en discos con tabla GPT.
+-   None: para ciertos medios sin tabla de particiones.
+
+En el menú principal, seleccioná Analyse y luego Quick Search.
+TestDisk buscará particiones existentes o perdidas.
+
+Si encuentra una partición:
+1. Seleccionala. 
+2. Usá la tecla P cuando esté disponible para intentar listar sus archivos.
+3. Revisá si aparecen los directorios y archivos esperados.
+
+Si Quick Search no encuentra la partición buscada, Deeper Search puede
+realizar un análisis más profundo. Puede tardar bastante.
+
+En los sistemas de archivos compatibles, TestDisk puede permitir listar
+archivos y copiar algunos archivos eliminados.
+
+Cuando la lista de archivos esté disponible:
+1.  Seleccioná el archivo o directorio.
+2.  Usá las teclas indicadas en la pantalla para marcar archivos o directorios.
+3.  Presioná C (mayúscula) para iniciar la copia cuando la interfaz lo indique.
+4.  Elegí como destino una carpeta ubicada en otro disco.
+5.  Confirmá el destino y esperá a que termine la copia.
+
+Las teclas y las opciones disponibles pueden variar según la pantalla.
+Seguí siempre las indicaciones que muestra la versión instalada.
+
+En el menú principal, Advanced permite acceder a funciones específicas
+de ciertos sistemas de archivos.
+1.  Seleccioná Advanced.
+2.  Elegí la partición correspondiente.
+3.  Seleccioná Undelete si está disponible.
+4.  Revisá la lista de archivos eliminados.
+5.  Seleccioná los archivos que querés copiar.
+6.  Copialos a otro disco o dispositivo.
+
+Usá Quit para volver a los menús anteriores y salir del programa. 

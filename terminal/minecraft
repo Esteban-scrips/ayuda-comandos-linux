@@ -1,0 +1,6 @@
+#saber version de minecraft instalables o instaladas
+portablemc search
+#instalar esa version
+portablemc --work-dir /mnt/raid0/.minecraft start "version"
+#ejecutarla sin portable mc
+./minecraft.sh Esteban 1536m 800 600 26.4-snapshot-6

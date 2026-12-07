@@ -1,0 +1,19 @@
+#tu script está en:
+/home/esteban/scripts/mi_script.sh
+
+#Dar permisos de ejecución:
+chmod +x /home/esteban/scripts/mi_script.sh
+
+#Editar .bashrc:
+nano ~/.bashrc
+
+#Agregá al final:
+export PATH="$PATH:/home/esteban/scripts"
+
+#Aplicar los cambios:
+source ~/.bashrc
+
+#Ejecutar desde cualquier directorio:
+mi_script.sh
+
+#Tu primera del sh: #!/usr/bin/env bash

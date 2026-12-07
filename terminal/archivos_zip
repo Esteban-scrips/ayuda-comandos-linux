@@ -1,0 +1,31 @@
+#instalar
+sudo apt update
+sudo apt install zip unzip
+
+#Para comprimir un archivo individual:
+zip archivo.zip documento.txt
+
+#Para incluir varios archivos en un mismo ZIP:
+zip archivos.zip documento.txt imagen.jpg notas.txt
+
+#Usá la opción -r para incluir la carpeta y todo su contenido, incluidos sus subdirectorios:
+zip -r respaldo.zip carpeta/
+
+#La opción -9 solicita el nivel de compresión más alto:
+zip -9 -r respaldo.zip carpeta/
+
+#Para extraer su contenido en el directorio actual:
+unzip respaldo.zip
+
+#Para extraerlo en una carpeta específica:
+unzip respaldo.zip -d destino/
+
+#Para listar los archivos incluidos en un ZIP:
+unzip -l respaldo.zip
+
+#Para agregar archivos nuevos o actualizar los que ya contiene:
+zip -u respaldo.zip documento.txt
+
+#Podés consultar el tamaño del archivo creado con:
+ls -lh respaldo.zip
+

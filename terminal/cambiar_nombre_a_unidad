@@ -1,0 +1,29 @@
+#ejecutá:
+lsblk -f
+
+#Ejemplo de resultado:
+NAME   FSTYPE LABEL    UUID
+sda
+├─sda1 vfat   EFI      XXXX
+└─sda2 ext4   Debian   XXXX
+sdb1   ntfs   DATOS    XXXX
+sdc1   vfat   USB      XXXX
+
+#Cambiar el nombre según el formato FAT32 (pendrive, tarjetas SD):
+sudo fatlabel /dev/sdb1 NUEVO_NOMBRE
+
+#NTFS (discos de Windows):
+sudo ntfslabel /dev/sdb1 NUEVO_NOMBRE
+
+#EXT2 / EXT3 / EXT4 (Linux):
+sudo e2label /dev/sdb1 NUEVO_NOMBRE
+
+#exFAT:
+sudo exfatlabel /dev/sdb1 NUEVO_NOMBRE
+
+#verifica
+lsblk -f
+
+#Instalar las herramientas si no están disponibles
+sudo apt update
+sudo apt install dosfstools ntfs-3g e2fsprogs exfatprogs

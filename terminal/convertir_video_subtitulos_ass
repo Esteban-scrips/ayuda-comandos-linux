@@ -1,0 +1,62 @@
+#convertir archivo
+ffmpeg -i Alfarero.srt Alfarero.ass
+
+#modificar resolucion al del video
+PlayResX: 1920
+PlayResY: 1280
+
+#parametros de texto
+Style: Default,Arial,150,&Hffffff,&Hffffff,&H0,&H0,0,0,0,0,100,100,0,0,1,1,0,5,10,10,10,1
+
+Name	Default		Nombre del estilo
+Fontname	Arial	Tipografía utilizada.
+
+#listar fuentes del sistema
+fc-list -f "%{family} | %{style}\n" | sort -u
+
+Fontsize	150		Tamaño de fuente
+
+PrimaryColour	&Hffffff	Color principal del texto: Blanco (&HAABBGGRR).
+
+SecondaryColour	&Hffffff	Color secundario (usado en karaoke): Blanco.
+
+OutlineColour	&H0	Color del borde/contorno: Negro.
+
+BackColour	&H0	Color de la sombra o caja de fondo: Negro.
+
+Bold / Italic	0, 0	Negrita desactivada (0), Cursiva desactivada (0). (Nota: -1 activa estas opciones).
+
+Underline / StrikeOut	0, 0	Subrayado y tachado desactivados.
+
+ScaleX / ScaleY		100, 100	Escala horizontal y vertical al 100% (proporción normal).
+
+Spacing	0	Espaciado extra entre letras en píxeles (0).
+
+Angle	0	Rotación del texto en grados (0).
+
+BorderStyle	1	Borde normal con sombra paralela (3 sería una caja opaca detrás del texto).
+
+Outline	1	Grosor del borde en píxeles (1 píxel, bastante fino para una letra de tamaño 150).
+
+Shadow	0	Profundidad de la sombra en píxeles (0 = sin sombra).
+
+Alignment	5	Centro exacto de la pantalla (como la tecla 5 en un teclado numérico).
+#Cambiar la posición de los subtítulos
+1	Abajo a la izquierda
+2	Abajo al centro
+3	Abajo a la derecha
+4	Centro a la izquierda
+5	Centro de la imagen
+6	Centro a la derecha
+7	Arriba a la izquierda
+8	Arriba al centro
+9	Arriba a la derecha
+
+Margin L, R, V		10, 10, 10		Márgenes izquierdo, derecho y vertical de 10 píxeles.
+
+Encoding	1	Codificación de caracteres por defecto del sistema.
+
+#para archivos ass subtitulos configuracion
+#reemplaza el video por un imagen
+
+ffmpeg -loop 1 -i alfarero.jpg -i Alfarero.mp4 -vf "scale=720:-1:flags=lanczos,subtitles=Alfarero.ass" -map 0:v:0 -map 1:a:0 -c:v mpeg4 -q:v 0 -tune stillimage -crf 20 -c:a aac -b:a 128k -shortest -pix_fmt yuv420p salida.mp4

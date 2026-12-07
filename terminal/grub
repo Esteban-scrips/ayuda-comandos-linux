@@ -1,0 +1,50 @@
+#Actualizar GRUB
+sudo apt update
+sudo apt upgrade
+sudo update-grub
+
+#Edita el archivo principal:
+sudo nano /etc/default/grub
+
+#Parámetros importantes:
+#
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_TIMEOUT_STYLE=menu
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+#
+#Para mostrar siempre el menú, utiliza:
+#
+GRUB_TIMEOUT_STYLE=menu
+GRUB_TIMEOUT=-1
+#
+
+#Primero identifica el disco:
+#
+lsblk -f
+Para BIOS tradicional:
+sudo grub-install /dev/sda
+sudo update-grub
+Para UEFI, normalmente:
+sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian
+sudo update-grub
+#
+
+#Modificar GRUB
+sudo nano /etc/default/grub
+#Busca esta línea:
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+#Cámbiala por:
+GRUB_CMDLINE_LINUX_DEFAULT=""
+
+#Si quieres ver mensajes detallados del kernel, puedes agregar:
+GRUB_CMDLINE_LINUX_DEFAULT="loglevel=7"
+
+#vitar que GRUB detecte automáticamente Windows u otros Linux:
+sudo pluma /etc/default/grub
+#Agrega:
+GRUB_DISABLE_OS_PROBER=true
+#y
+update-grub

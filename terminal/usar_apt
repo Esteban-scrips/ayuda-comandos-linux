@@ -1,0 +1,17 @@
+actualizar:
+apt update
+
+Instalar algo:
+apt install nombre-paquete
+
+Reconfigurar paquetes:
+dpkg --configure -a
+
+desinstalar y remover configuracion
+sudo apt remove --purge waydroid
+
+Reparar dependencias:
+apt --fix-broken install
+
+eliminar dependencias huerfanas
+sudo apt autoremove && sudo apt autoclean
